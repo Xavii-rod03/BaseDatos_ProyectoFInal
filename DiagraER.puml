@@ -1,0 +1,85 @@
+@startuml
+!define table(x) class x << (T,#FFAAAA) >>
+
+table(domicilio){
++id : INT <<PK>>
+calle : VARCHAR(50)<<NOT NULL>>
+numero_exterior : INT
+colonia : VARCHAR(50)
+ciudad : VARCHAR(50)
+estado : VARCHAR(50)
+codigo_postal : VARCHAR(8)
+}
+
+table(nombrecliente){
++id : INT <<PK>>
+nombre : VARCHAR(20)<<NOT NULL>>
+apellido_paterno : VARCHAR(20) <<NOT NULL>>
+apellido_materno : VARCHAR(20)
+}
+
+table(contacto){
++id : INT <<PK>>
+telefono : VARCHAR(15) <<NOT NULL>>
+correo : VARCHAR(40) <<NOT NULL>>
+}
+
+table(cliente){
++id : INT <<PK>>
+id_nombreCliente : INT <<FK>>
+id_domicilio : INT <<FK>>
+id_contacto : INT <<FK>>
+}
+table(categoria){
++id : INT <<PK>>
+nombre : VARCHAR(20) <<NOT NULL>>
+}
+table(producto){
++id : INT <<PK>>
+nombre : VARCHAR(50) <<NOT NULL>>
+}
+
+table(articulos){
++id : INT <<PK>>
+id_producto : INT <<FK>>
+id_categoria : INT <<FK>>
+modelo : VARCHAR(50) <<NOT NULL>>
+descripcion : VARCHAR(200)
+precio : DECIMAL(10,2) <<NOT NULL>>
+stock : INT <<NOT NULL>>
+}
+table(pedido){
++id : INT <<PK>>
+id_cliente : INT <<FK>>
+fecha : DATE <<NOT NULL>>
+total : DECIMAL(10,2) <<NOT NULL>>
+}
+
+table(detalles_pedido){
++id : INT <<PK>>
+id_pedido : INT <<FK>>
+id_articulos : INT <<FK>>
+cantidad : INT <<NOT NULL>>
+precio : DECIMAL(10,2) <<NOT NULL>>
+}
+
+table(reseñas){
++id : INT <<PK>>
+id_articulos : INT <<FK>>
+id_cliente : INT <<FK>>
+calificacion : INT <<NOT NULL>>
+comentario : VARCHAR(500)
+}
+
+categoria "1" -- "N" articulos
+producto "1" -- "N" articulos
+domicilio "1" -- "N" cliente
+nombrecliente "1" -- "N" cliente
+contacto "1" -- "N" cliente
+cliente "N" -- "N" pedido
+pedido "N" -- "N" detalles_pedido
+articulos "N" -- "N" detalles_pedido
+articulos "N" -- "N" reseñas
+cliente "N" -- "N" reseñas
+
+@enduml
